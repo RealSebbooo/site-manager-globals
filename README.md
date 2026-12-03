@@ -77,7 +77,7 @@ Lockdatei, die geänderten Dateien gehören also committet.
 | `@site/globals/firebase` | `getFirebase`, `configureFirebase`, `hasFirebaseConfig` |
 | `@site/globals/auth` | `login`, `logout`, `isLoggedIn`, `getUser`, `sendPasswordReset` |
 | `@site/globals/database` | `getCollection`, `setItemToDatabase`, `updateItemFromDatabase`, … |
-| `@site/globals/utils` | `slugify`, `randomCode`, `getImageMeta`, `exportTablePdf` |
+| `@site/globals/utils` | `slugify`, `randomCode`, `getImageMeta`, `exportTablePdf`, `pdfText`, `mitPdfText`, `mitSchriftbreiten` |
 | `@site/globals/types` | `CalendarEvent`, `ContributionType`, `ThumbnailType`, … |
 
 ## Konfiguration einer Seite

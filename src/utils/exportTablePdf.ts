@@ -2,6 +2,8 @@
 
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
+import { mitPdfText } from "./pdfText";
+import { mitSchriftbreiten } from "./pdfSchriftbreiten";
 
 export type PdfColumn<T> = {
     header: string;
@@ -23,6 +25,13 @@ export type ExportTablePdfOptions<T> = {
 /**
  * Schreibt eine beliebige Zeilenliste als PDF-Tabelle und startet den Download.
  * `jspdf` und `jspdf-autotable` müssen im Projekt installiert sein.
+ *
+ * Alle Texte laufen über `pdfText`: zerlegte Umlaute (etwa aus macOS) werden
+ * zusammengesetzt, Zeichen außerhalb von WinAnsi ersetzt. Sonst wird die
+ * betroffene Zeile im PDF Zeichensalat.
+ *
+ * Dazu bekommt Helvetica über `mitSchriftbreiten` eine Breitentabelle, sonst
+ * klebt das € in der PDF-Ansicht von macOS am nächsten Wort.
  */
 export const exportTablePdf = <T,>({
     columns,
@@ -32,7 +41,7 @@ export const exportTablePdf = <T,>({
     orientation = "landscape",
     fontSize = 10,
 }: ExportTablePdfOptions<T>) => {
-    const doc = new jsPDF({ orientation });
+    const doc = mitSchriftbreiten(mitPdfText(new jsPDF({ orientation })));
 
     let startY: number | undefined;
 
